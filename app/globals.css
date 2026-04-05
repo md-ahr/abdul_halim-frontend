@@ -36,6 +36,27 @@
   --color-alpha-blue-15: #2466f226; /* HSB 0°, 0%, 100% — 15% opacity */
   --color-alpha-black-20: #00000033; /* HSB 0°, 0%, 100% — 20% opacity */
 
+  /* Effects — Figma Drop Shadow/Primary/MD */
+  --shadow-drop-primary-md: 0 8px 40px rgb(36 102 242 / 0.15);
+  /* Effects — Figma Drop Shadow/Primary/SM (dot) */
+  --shadow-drop-primary-sm: 0 2px 12px rgb(36 102 242 / 0.5);
+
+  /*
+   * Badge default border: muted dark blue (not dot #2466F2).
+   * Stronger on top/bottom, softer mid-height (sides read softer on the pill).
+   */
+  --gradient-badge-border: linear-gradient(
+    180deg,
+    rgb(14 58 153 / 0.42) 0%,
+    rgb(36 102 242 / 0.1) 38%,
+    rgb(36 102 242 / 0.1) 62%,
+    rgb(14 58 153 / 0.42) 100%
+  );
+  /* Outer glow + thin top/bottom inner edge (matches reference: horizontal strokes) */
+  --shadow-badge-elevated:
+    0 8px 40px rgb(36 102 242 / 0.15), inset 0 1px 0 rgb(36 102 242 / 0.14),
+    inset 0 -1px 0 rgb(36 102 242 / 0.14);
+
   /* Other Colors */
   --color-red-500: #ff1818;
 
@@ -132,6 +153,10 @@ body {
   font-family: var(--font-sans);
   font-size: var(--text-body);
   line-height: var(--leading-body);
+
+  button {
+    @apply cursor-pointer;
+  }
 }
 
 /* Utility Classes */
