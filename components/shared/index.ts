@@ -10,6 +10,7 @@ export { ChevronRight } from "./svg/chevron-right";
 export { Contrast } from "./svg/contrast";
 export { HamburgerMenu } from "./svg/hamburger-menu";
 export { HexagonPlus } from "./svg/hexagon-plus";
+export { Logo } from "./svg/logo";
 export { Moon } from "./svg/moon";
 export { Play } from "./svg/play";
 export { Route } from "./svg/route";
