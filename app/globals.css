@@ -1,26 +1,171 @@
+@import url("../public/fonts/sf-pro-display.css");
 @import "tailwindcss";
 
+@theme inline {
+  /* Primary Colors */
+  --color-primary-50: #edf5ff; /* HSB 220°, 9%, 100% */
+  --color-primary-100: #cfe4ff; /* HSB 220°, 21%, 100% */
+  --color-primary-200: #b0d2ff; /* HSB 220°, 34%, 100% */
+  --color-primary-300: #8ab9ff; /* HSB 220°, 51%, 100% */
+  --color-primary-400: #669eff; /* HSB 220°, 68%, 100% */
+  --color-primary-500: #2466f2; /* HSB 220°, 88%, 100% */
+  --color-primary-600: #1855d9; /* HSB 220°, 89%, 85% */
+  --color-primary-700: #1245b3; /* HSB 220°, 88%, 70% */
+  --color-primary-800: #0e3a99; /* HSB 220°, 89%, 50% */
+  --color-primary-900: #081e4d; /* HSB 220°, 90%, 30% */
+  --color-primary-950: #050f26; /* HSB 220°, 87%, 15% */
+
+  /* Neutral Colors */
+  --color-neutral-0: #ffffff; /* HSB 0°, 0%, 100% */
+  --color-neutral-50: #f5f6f7; /* HSB 206°, 2%, 96% */
+  --color-neutral-100: #edeff0; /* HSB 207°, 3%, 90% */
+  --color-neutral-200: #e0e3e5; /* HSB 208°, 4%, 85% */
+  --color-neutral-300: #d0d5d9; /* HSB 209°, 5%, 70% */
+  --color-neutral-400: #aaaeb2; /* HSB 211°, 9%, 55% */
+  --color-neutral-500: #3b4147; /* HSB 214°, 13%, 37% */
+  --color-neutral-600: #282d33; /* HSB 216°, 19%, 23% */
+  --color-neutral-700: #171b21; /* HSB 216°, 30%, 13% */
+  --color-neutral-800: #111214; /* HSB 218°, 32%, 9% */
+  --color-neutral-900: #08090a; /* HSB 219°, 35%, 5% */
+  --color-neutral-950: #000000; /* HSB 0°, 0%, 0% */
+
+  /* Alpha Colors (overlay / glass) */
+  --color-alpha-white-30: #ffffff4d; /* HSB 0°, 0%, 100% — 30% opacity */
+  --color-alpha-blue-0: #2466f200; /* HSB 0°, 0%, 100% — 0% opacity */
+  --color-alpha-gray-30: #dfe2e54d; /* HSB 0°, 0%, 100% — 30% opacity */
+  --color-alpha-blue-15: #2466f226; /* HSB 0°, 0%, 100% — 15% opacity */
+  --color-alpha-black-20: #00000033; /* HSB 0°, 0%, 100% — 20% opacity */
+
+  /* Other Colors */
+  --color-red-500: #ff1818;
+
+  /* Typography */
+  --font-sans:
+    "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Helvetica, Arial, sans-serif;
+
+  /* Typography Fluid */
+  --type-fluid-min: 20rem; /* 320px */
+  --type-fluid-max: 90rem; /* 1440px */
+  --type-fluid-span: 70rem; /* 1440px − 320px = 1120px */
+
+  /* Typography Leading */
+  --leading-heading-tight: 1.15;
+  --leading-heading-relaxed: 1.35;
+
+  /* Typography Sizes */
+  --text-heading-1: clamp(
+    2rem,
+    calc(2rem + 1.25rem * (100vw - var(--type-fluid-min)) / var(--type-fluid-span)),
+    3.25rem
+  ); /* 32px → 52px */
+
+  --text-heading-2: clamp(
+    1.75rem,
+    calc(1.75rem + 0.75rem * (100vw - var(--type-fluid-min)) / var(--type-fluid-span)),
+    2.5rem
+  ); /* 28px → 40px */
+
+  --text-heading-3: clamp(
+    1.375rem,
+    calc(1.375rem + 0.375rem * (100vw - var(--type-fluid-min)) / var(--type-fluid-span)),
+    1.75rem
+  ); /* 22px → 28px */
+
+  --text-heading-4: clamp(
+    1.25rem,
+    calc(1.25rem + 0.25rem * (100vw - var(--type-fluid-min)) / var(--type-fluid-span)),
+    1.5rem
+  ); /* 20px → 24px */
+
+  --text-heading-5: clamp(
+    1.125rem,
+    calc(1.125rem + 0.125rem * (100vw - var(--type-fluid-min)) / var(--type-fluid-span)),
+    1.25rem
+  ); /* 18px → 20px */
+
+  --text-heading-6: clamp(
+    0.9375rem,
+    calc(0.9375rem + 0.125rem * (100vw - var(--type-fluid-min)) / var(--type-fluid-span)),
+    1.0625rem
+  ); /* 15px → 17px */
+
+  --text-body: clamp(
+    0.875rem,
+    calc(0.875rem + 0.0625rem * (100vw - var(--type-fluid-min)) / var(--type-fluid-span)),
+    0.9375rem
+  ); /* 14px → 15px */
+
+  --leading-heading-1: var(--leading-heading-tight);
+  --leading-heading-2: var(--leading-heading-tight);
+  --leading-heading-3: var(--leading-heading-tight);
+  --leading-heading-4: var(--leading-heading-relaxed);
+  --leading-heading-5: var(--leading-heading-relaxed);
+  --leading-heading-6: var(--leading-heading-relaxed);
+  --leading-body: var(--leading-heading-relaxed);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: var(--color-neutral-0);
+  --foreground: var(--color-neutral-900);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: var(--color-neutral-950);
+    --foreground: var(--color-neutral-0);
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light dark;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+/* Utility Classes */
+.heading-1 {
+  font-size: var(--text-heading-1);
+  line-height: var(--leading-heading-1);
+}
+
+.heading-2 {
+  font-size: var(--text-heading-2);
+  line-height: var(--leading-heading-2);
+}
+
+.heading-3 {
+  font-size: var(--text-heading-3);
+  line-height: var(--leading-heading-3);
+}
+
+.heading-4 {
+  font-size: var(--text-heading-4);
+  line-height: var(--leading-heading-4);
+}
+
+.heading-5 {
+  font-size: var(--text-heading-5);
+  line-height: var(--leading-heading-5);
+}
+
+.heading-6 {
+  font-size: var(--text-heading-6);
+  line-height: var(--leading-heading-6);
+}
+
+.text-body {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
 }
