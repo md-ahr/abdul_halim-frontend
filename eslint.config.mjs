@@ -1,4 +1,5 @@
 import { defineConfig, globalIgnores } from "eslint/config";
+import eslintConfigPrettier from "eslint-config-prettier/flat";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 
@@ -13,6 +14,16 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  {
+    name: "project/no-console",
+    files: ["**/*.{js,jsx,mjs,ts,tsx,mts,cts}"],
+    ignores: ["eslint.config.mjs", "prettier.config.mjs", "postcss.config.mjs", "next.config.ts"],
+    rules: {
+      "no-console": ["error", { allow: ["error"] }],
+    },
+  },
+  // Must be last: disables ESLint rules that conflict with Prettier.
+  eslintConfigPrettier,
 ]);
 
 export default eslintConfig;

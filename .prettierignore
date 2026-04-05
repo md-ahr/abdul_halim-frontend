@@ -1,0 +1,21 @@
+# Dependencies & build
+node_modules
+.pnpm-store
+
+# Next.js
+.next
+out
+build
+
+# Logs & caches
+*.log
+.turbo
+.vercel
+
+# Lockfiles (keep formatting stable; optional to format)
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# Generated
+next-env.d.ts
