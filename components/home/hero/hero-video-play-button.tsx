@@ -18,7 +18,6 @@ import { IconButton, Play } from "@/components/shared";
 const emptySubscribe = () => () => {};
 
 export type HeroVideoPlayButtonProps = Readonly<{
-  /** Direct URL to a video file (.mp4, .webm). YouTube page URLs are not valid for HTML5 video. */
   videoSrc: string;
   className?: string;
 }>;
@@ -91,7 +90,6 @@ export function HeroVideoPlayButton({ videoSrc, className }: HeroVideoPlayButton
       ref={dialogRef}
       className={cn(
         "fixed inset-0 z-50 m-0 min-h-dvh w-full max-w-none cursor-default border-0 bg-transparent p-0",
-        // Tailwind `flex` overrides the closed <dialog> UA `display:none`, so the overlay was always visible.
         open ? "flex items-center justify-center" : "hidden",
         open && "backdrop:bg-black/80 backdrop:backdrop-blur-sm",
       )}

@@ -12,7 +12,7 @@ const heroVideoUrl =
 export function Hero() {
   return (
     <section className="relative isolate overflow-hidden bg-neutral-950">
-      <div className="relative z-2 flex min-h-[560px] w-full flex-col items-center justify-end gap-6 px-7 pb-8 pt-24 text-center sm:pb-10 md:pt-28">
+      <div className="relative z-2 flex w-full flex-col items-center justify-end gap-6 px-7 pt-30 text-center md:pt-35">
         <Badge className="heading-6 h-9 w-auto rounded-xl bg-[#171B21] px-4 py-2 font-normal text-neutral-300 shadow-[0_8px_40px_rgba(36,102,242,0.15)]">
           30% off until 4J: 2h : 41m : 17s
         </Badge>
@@ -40,7 +40,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="relative z-0 flex h-[719px] w-full flex-col items-center justify-center gap-2 px-4 py-[60px] sm:px-10">
+      <div className="relative z-0 flex w-full flex-col items-center justify-center gap-2 px-4 py-[60px] sm:px-10">
         <div
           aria-hidden
           className="pointer-events-none absolute left-1/2 top-0 h-screen w-360 -translate-x-1/2"
@@ -49,10 +49,12 @@ export function Hero() {
 
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 z-0"
           style={{
             backgroundImage:
               "repeating-linear-gradient(to bottom, rgba(36,102,242,0.34) 0px, rgba(36,102,242,0.34) 1px, rgba(36,102,242,0) 4px, rgba(36,102,242,0) 8px)",
+            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 38%, black 100%)",
+            maskImage: "linear-gradient(to bottom, transparent 0%, black 38%, black 100%)",
           }}
         />
 
