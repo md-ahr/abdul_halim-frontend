@@ -14,11 +14,11 @@ export type ButtonProps = Readonly<
 >;
 
 const primaryClasses =
-  "rounded-xl bg-neutral-700 text-neutral-0 shadow-sm " +
+  "rounded-xl bg-primary-500 text-neutral-0 shadow-sm " +
   "transition-colors duration-200 ease-out " +
-  "hover:bg-neutral-600 active:bg-neutral-800 " +
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-500 " +
-  "disabled:pointer-events-none disabled:bg-neutral-500 disabled:text-neutral-0";
+  "hover:bg-primary-600 active:bg-primary-800 " +
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 " +
+  "disabled:pointer-events-none disabled:bg-primary-500 disabled:text-neutral-0";
 
 const secondaryClasses =
   "rounded-xl bg-neutral-700 text-white shadow-sm " +

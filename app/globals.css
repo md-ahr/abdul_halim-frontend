@@ -41,10 +41,6 @@
   /* Effects — Figma Drop Shadow/Primary/SM (dot) */
   --shadow-drop-primary-sm: 0 2px 12px rgb(36 102 242 / 0.5);
 
-  /*
-   * Badge default border: muted dark blue (not dot #2466F2).
-   * Stronger on top/bottom, softer mid-height (sides read softer on the pill).
-   */
   --gradient-badge-border: linear-gradient(
     180deg,
     rgb(14 58 153 / 0.42) 0%,
@@ -59,6 +55,7 @@
 
   /* Other Colors */
   --color-red-500: #ff1818;
+  --color-background: #010101;
 
   /* Typography */
   --font-sans:
@@ -138,6 +135,18 @@
   }
 }
 
+html[data-theme="light"] {
+  color-scheme: light;
+  --background: var(--color-neutral-0);
+  --foreground: var(--color-neutral-900);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --background: var(--color-background);
+  --foreground: var(--color-neutral-0);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -156,6 +165,10 @@ body {
 
   button {
     @apply cursor-pointer;
+  }
+
+  .container-wrapper {
+    @apply max-w-[90%] sm:max-w-[94%] lg:max-w-[91.70%] mx-auto;
   }
 }
 
