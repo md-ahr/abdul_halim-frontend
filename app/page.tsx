@@ -1,4 +1,4 @@
-import { Hero, PainPoint } from "@/components/home";
+import { Benefits, Hero, PainPoint } from "@/components/home";
 
 export default function Home() {
   return (
@@ -6,6 +6,8 @@ export default function Home() {
       <Hero />
 
       <PainPoint />
+
+      <Benefits />
     </>
   );
 }
