@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wamac Assessment — Frontend
 
-## Getting Started
+Marketing landing site for **Wamac Assessment**, built with the Next.js App Router. The home page is a single scroll experience: hero, pain points, benefits, curriculum, testimonials, and pricing / CTA. Shared layout includes a theme-aware header and footer.
 
-First, run the development server:
+**Live site:** [https://abdul-halim-frontend.vercel.app/](https://abdul-halim-frontend.vercel.app/)
+
+## Tech stack
+
+| Area      | Choice                                                                          |
+| --------- | ------------------------------------------------------------------------------- |
+| Framework | [Next.js](https://nextjs.org/) 16 (App Router)                                  |
+| UI        | [React](https://react.dev/) 19, [Tailwind CSS](https://tailwindcss.com/) v4     |
+| Language  | TypeScript (strict)                                                             |
+| Animation | [GSAP](https://greensock.com/gsap/) (pain-point heading scroll behavior)        |
+| Theming   | [next-themes](https://github.com/pacocoursey/next-themes)                       |
+| Testing   | [Vitest](https://vitest.dev/) + [Testing Library](https://testing-library.com/) |
+| Quality   | ESLint (Next config), Prettier, Husky + lint-staged                             |
+
+Path alias: `@/*` maps to the repository root (see `tsconfig.json`).
+
+## Prerequisites
+
+- **Node.js** 20+ (LTS recommended)
+- **pnpm** (this repo uses `pnpm`; lockfile is `pnpm-lock.yaml`)
+
+Install pnpm if needed: [https://pnpm.io/installation](https://pnpm.io/installation)
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+# Install dependencies
+pnpm install
+
+# Start the dev server (default: http://localhost:3000)
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Edit the home page in `app/page.tsx`. Layout, metadata, and global styles live under `app/` (`layout.tsx`, `globals.css`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm build
+pnpm start
+```
 
-## Learn More
+Serve the production build locally with `pnpm start` after `pnpm build`.
 
-To learn more about Next.js, take a look at the following resources:
+## npm scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Script                              | Purpose                            |
+| ----------------------------------- | ---------------------------------- |
+| `pnpm dev`                          | Development server with hot reload |
+| `pnpm build`                        | Production build                   |
+| `pnpm start`                        | Run production server              |
+| `pnpm lint` / `pnpm lint:fix`       | ESLint                             |
+| `pnpm format` / `pnpm format:check` | Prettier                           |
+| `pnpm typecheck`                    | `tsc --noEmit`                     |
+| `pnpm validate`                     | Lint + typecheck + format check    |
+| `pnpm test` / `pnpm test:watch`     | Vitest                             |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project layout (high level)
 
-## Deploy on Vercel
+```text
+app/                    # App Router: routes, layout, global CSS
+components/
+  home/                 # Landing sections (Hero, PainPoint, Benefits, …)
+  shared/               # Header, Footer, ScrollReveal, providers, …
+hooks/                  # e.g. horizontal carousel, header behavior
+public/images/          # Static images referenced by sections
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Home sections are exported from `components/home/index.ts` and composed in `app/page.tsx`. Sections below the hero are wrapped in `ScrollReveal` for enter-on-scroll behavior.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Notable behavior
+
+- **Pain point heading** (`components/home/pain-point/`): client-side GSAP animates heading words (color by scroll direction while the section is in view; staggered word updates).
+- **Testimonials**: horizontal carousel via `hooks/use-horizontal-carousel.ts`.
+- **Stable anchors**: sections such as pain point and pricing use fixed `id` attributes for in-page links (documented in code where linters require it).
+
+## Environment variables
+
+If you add secrets or public URLs, use a root **`.env.local`** (ignored by git). Next.js loads it automatically in development and can be configured for production hosts. There is no committed `.env.example` in this repo; document new variables here when you introduce them.
+
+## Next.js in this repo
+
+This project may use Next.js APIs that differ from older major versions. When in doubt, consult the version-specific docs bundled with the installed Next.js package or the official [Next.js documentation](https://nextjs.org/docs).
+
+## Deployment
+
+Deploy like any static/Node Next.js app (e.g. [Vercel](https://vercel.com/docs/frameworks/nextjs)). Ensure `pnpm build` passes in CI before release.
