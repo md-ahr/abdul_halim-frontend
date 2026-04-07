@@ -26,3 +26,5 @@ export { IconButton } from "./ui/icon-button";
 // Layout Components
 export { Header } from "./layout/header/header";
 export { Footer } from "./layout/footer/footer";
+
+export { ScrollReveal } from "./scroll-reveal";

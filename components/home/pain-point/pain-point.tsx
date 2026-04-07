@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 
+import { PainPointScrollHeading } from "./pain-point-scroll-heading";
 import { Badge } from "@/components/shared/ui/badge";
 import { cn } from "@/lib";
 
@@ -40,19 +41,13 @@ function PainPointBadge({ children, className }: PainPointBadgeProps) {
 
 export function PainPoint() {
   return (
-    <section className="bg-neutral-950 text-neutral-200">
+    // biome-ignore lint/correctness/useUniqueElementIds: Stable #pain-point anchor for scroll-color hook.
+    <section id="pain-point" className="bg-neutral-950 text-neutral-200">
       <div className="container-wrapper flex flex-col">
         <div className="flex flex-col items-center py-40 lg:py-50 gap-8">
           <PainPointBadge>Are Distractions Holding You Back?</PainPointBadge>
 
-          <h2 className="heading-1 max-w-[928px] text-center font-normal tracking-[-0.02em] text-balance">
-            <span className="text-neutral-200">
-              If you struggle to focus, feel overwhelmed by endl
-            </span>
-            <span className="text-neutral-500">
-              ess tasks, or procrastinate instead of making progress, you’re not alone.
-            </span>
-          </h2>
+          <PainPointScrollHeading sectionId="pain-point" />
 
           <div className="flex items-center justify-center gap-2">
             {topRowImages.map(({ src, alt }) => (

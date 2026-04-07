@@ -6,21 +6,32 @@ import {
   PainPoint,
   Testimonials,
 } from "@/components/home";
+import { ScrollReveal } from "@/components/shared";
 
 export default function Home() {
   return (
     <>
       <Hero />
 
-      <PainPoint />
+      <ScrollReveal>
+        <PainPoint />
+      </ScrollReveal>
 
-      <Benefits />
+      <ScrollReveal>
+        <Benefits />
+      </ScrollReveal>
 
-      <Curriculum />
+      <ScrollReveal>
+        <Curriculum />
+      </ScrollReveal>
 
-      <Testimonials />
+      <ScrollReveal>
+        <Testimonials />
+      </ScrollReveal>
 
-      <CallToAction />
+      <ScrollReveal>
+        <CallToAction />
+      </ScrollReveal>
     </>
   );
 }
