@@ -25,7 +25,7 @@ export function Header() {
   } = useHeader();
 
   return (
-    <header className="relative z-50 py-5 xl:py-6 bg-background">
+    <header className="relative z-50 py-5 xl:py-6 bg-neutral-950">
       <div className="absolute bottom-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-primary-500 to-transparent" />
       <div className="container-wrapper flex items-center justify-between gap-5 lg:gap-6">
         <Link

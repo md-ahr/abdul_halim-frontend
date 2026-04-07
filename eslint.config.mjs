@@ -18,7 +18,13 @@ const eslintConfig = defineConfig([
   {
     name: "project/no-console",
     files: ["**/*.{js,jsx,mjs,ts,tsx,mts,cts}"],
-    ignores: ["eslint.config.mjs", "prettier.config.mjs", "postcss.config.mjs", "next.config.ts"],
+    ignores: [
+      "eslint.config.mjs",
+      "prettier.config.mjs",
+      "postcss.config.mjs",
+      "next.config.ts",
+      "scripts/**",
+    ],
     rules: {
       "no-console": ["error", { allow: ["error"] }],
     },

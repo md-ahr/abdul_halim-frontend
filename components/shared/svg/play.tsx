@@ -15,6 +15,7 @@ export function Play({
       xmlns="http://www.w3.org/2000/svg"
       aria-label="Play icon"
       aria-hidden="true"
+      focusable="false"
       {...props}
     >
       <path

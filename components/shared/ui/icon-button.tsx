@@ -4,19 +4,21 @@ import { cn } from "@/lib";
 
 import type { ButtonVariant } from "./button";
 
+export type IconButtonVariant = ButtonVariant | "play";
+
 export type IconButtonSize = "sm" | "md" | "lg";
 
 export type IconButtonProps = Readonly<
   ButtonHTMLAttributes<HTMLButtonElement> & {
     "aria-label": string;
-    variant?: ButtonVariant;
+    variant?: IconButtonVariant;
     size?: IconButtonSize;
     children: ReactNode;
     ref?: Ref<HTMLButtonElement | null>;
   }
 >;
 
-const variantClasses: Record<ButtonVariant, string> = {
+const variantClasses: Record<IconButtonVariant, string> = {
   primary:
     "rounded-full bg-neutral-700 text-neutral-0 shadow-sm " +
     "transition-colors duration-200 ease-out " +
@@ -50,6 +52,13 @@ const variantClasses: Record<ButtonVariant, string> = {
     "hover:opacity-90 active:brightness-95 " +
     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 " +
     "disabled:pointer-events-none disabled:opacity-50",
+  play:
+    "size-[88px] shrink-0 rounded-full border-[6px] border-[rgba(255,255,255,0.3)] bg-white p-[18px] text-primary-500 " +
+    "backdrop-blur-[20px] shadow-none " +
+    "transition-transform duration-200 ease-out " +
+    "hover:scale-[1.03] active:scale-[0.98] " +
+    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 " +
+    "disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-10",
 };
 
 const sizeClasses: Record<IconButtonSize, string> = {
@@ -68,6 +77,8 @@ export function IconButton({
   ref,
   ...props
 }: IconButtonProps) {
+  const isPlayVariant = variant === "play";
+
   return (
     <button
       ref={ref}
@@ -76,7 +87,7 @@ export function IconButton({
       className={cn(
         "inline-flex shrink-0 items-center justify-center font-medium",
         variantClasses[variant],
-        sizeClasses[size],
+        !isPlayVariant && sizeClasses[size],
         className,
       )}
       {...props}
